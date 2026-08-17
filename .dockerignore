@@ -1,0 +1,10 @@
+.env
+ev/
+env/
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.DS_Store
+frontend/node_modules/

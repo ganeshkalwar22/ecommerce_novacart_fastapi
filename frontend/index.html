@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="NovaCart — a marketplace where buyers shop and independent sellers sell products."
+  >
+
+  <meta name="theme-color" content="#111111">
+
+  <title>NovaCart — Buyer & Seller Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="/static/styles.css?v=30">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    id="toast"
+    class="toast"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <a
+      class="brand"
+      href="/"
+      aria-label="NovaCart home"
+    >
+      <span class="brand-mark">N</span>
+      <span>NovaCart</span>
+    </a>
+
+
+    <div class="search-wrap">
+
+      <span
+        class="search-icon"
+        aria-hidden="true"
+      >
+        ⌕
+      </span>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Search products, brands..."
+        autocomplete="off"
+        aria-label="Search products"
+      >
+
+      <kbd>⌘ K</kbd>
+
+    </div>
+
+
+    <nav
+      class="header-actions"
+      aria-label="Main navigation"
+    >
+
+      <!-- Seller only -->
+      <button
+        id="sellerBtn"
+        class="nav-btn hidden"
+        type="button"
+      >
+        Seller Center
+      </button>
+
+
+      <!-- Buyer only -->
+      <button
+        id="ordersBtn"
+        class="icon-btn hidden"
+        type="button"
+      >
+        Orders
+      </button>
+
+
+      <button
+        id="accountBtn"
+        class="icon-btn"
+        type="button"
+      >
+        Account
+      </button>
+
+
+      <button
+        id="cartBtn"
+        class="cart-btn"
+        type="button"
+        aria-label="Open shopping cart"
+      >
+        Cart
+        <b id="cartCount">0</b>
+      </button>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main>
+
+    <!-- ===================================================
+         HERO
+    ==================================================== -->
+
+    <section class="hero">
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          BUY. SELL. DISCOVER.
+        </span>
+
+        <h1>
+          Good products.<br>
+          <em>Real sellers.</em>
+        </h1>
+
+        <p>
+          Discover useful products from independent sellers,
+          shop confidently, or start your own store on NovaCart.
+        </p>
+
+
+        <div class="hero-actions">
+
+          <button
+            id="shopNow"
+            class="primary-btn"
+            type="button"
+          >
+            Shop the collection
+            <span>→</span>
+          </button>
+
+
+          <button
+            id="sellHero"
+            class="secondary-btn"
+            type="button"
+          >
+            Start selling
+          </button>
+
+        </div>
+
+
+        <div class="trust-row">
+
+          <span>✓ Secure accounts</span>
+
+          <span>✓ Independent sellers</span>
+
+          <span>✓ Order notifications</span>
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="hero-art"
+        aria-hidden="true"
+      >
+
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+
+
+        <div class="floating-card card-a">
+
+          <span>BUYER</span>
+
+          <strong>
+            Discover<br>
+            better finds
+          </strong>
+
+        </div>
+
+
+        <div class="floating-card card-b">
+
+          <span>SELLER</span>
+
+          <strong>
+            Build your<br>
+            store ↗
+          </strong>
+
+        </div>
+
+
+        <div class="hero-product">
+          ✦
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         CATALOG
+    ==================================================== -->
+
+    <section
+      class="catalog-section"
+      id="catalog"
+    >
+
+      <div class="section-head">
+
+        <div>
+
+          <span class="eyebrow">
+            DISCOVER
+          </span>
+
+          <h2>
+            Shop all products
+          </h2>
+
+        </div>
+
+
+        <div class="catalog-meta">
+
+          <span id="resultCount">
+            Loading…
+          </span>
+
+
+          <select
+            id="sort"
+            aria-label="Sort products"
+          >
+
+            <option value="featured">
+              Featured
+            </option>
+
+            <option value="price-low">
+              Price: low to high
+            </option>
+
+            <option value="price-high">
+              Price: high to low
+            </option>
+
+            <option value="rating">
+              Top rated
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- Categories -->
+      <div
+        id="categories"
+        class="chips"
+        aria-label="Product categories"
+      ></div>
+
+
+      <!-- Products -->
+      <div
+        id="products"
+        class="product-grid"
+        aria-live="polite"
+      ></div>
+
+
+      <!-- Empty state -->
+      <div
+        id="empty"
+        class="empty hidden"
+      >
+
+        <div>⌁</div>
+
+        <h3>
+          No products found
+        </h3>
+
+        <p>
+          Try another search or category.
+        </p>
+
+      </div>
+
+
+      <button
+        id="loadMore"
+        class="secondary-btn load-more hidden"
+        type="button"
+      >
+        Load more
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       CART DRAWER
+  ====================================================== -->
+
+  <aside
+    id="cartDrawer"
+    class="drawer"
+    aria-hidden="true"
+    aria-label="Shopping cart"
+  >
+
+    <div class="drawer-head">
+
+      <div>
+
+        <span class="eyebrow">
+          YOUR BAG
+        </span>
+
+        <h2>
+          Shopping cart
+        </h2>
+
+      </div>
+
+
+      <button
+        class="close-btn"
+        data-close="cartDrawer"
+        type="button"
+        aria-label="Close shopping cart"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <div
+      id="cartItems"
+      class="cart-items"
+    ></div>
+
+
+    <div class="drawer-foot">
+
+      <div class="summary-line">
+
+        <span>
+          Estimated total
+        </span>
+
+        <strong id="cartTotal">
+          ₹0
+        </strong>
+
+      </div>
+
+
+      <div class="cart-actions">
+
+        <button
+          id="saveCartBtn"
+          class="secondary-btn full"
+          type="button"
+        >
+          Save cart
+        </button>
+
+
+        <button
+          id="placeOrderBtn"
+          class="primary-btn full"
+          type="button"
+        >
+          Place order
+        </button>
+
+      </div>
+
+
+      <p
+        id="cartHint"
+        class="muted"
+      >
+        Sign in as a buyer to save your cart and place an order.
+      </p>
+
+    </div>
+
+  </aside>
+
+
+  <div
+    id="drawerBackdrop"
+    class="backdrop hidden"
+  ></div>
+
+
+  <!-- =====================================================
+       AUTH MODAL
+  ====================================================== -->
+
+  <div
+    id="authModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="authTitle"
+  >
+
+    <div class="modal-card">
+
+      <button
+        class="close-btn modal-close"
+        data-close="authModal"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+
+      <span class="eyebrow">
+        WELCOME TO NOVACART
+      </span>
+
+
+      <h2 id="authTitle">
+        Sign in to NovaCart
+      </h2>
+
+
+      <p
+        id="authSubtitle"
+        class="muted"
+      >
+        Shop, sell and manage your marketplace account.
+      </p>
+
+
+      <!-- Login / Signup tabs -->
+
+      <div class="auth-tabs">
+
+        <button
+          class="active"
+          data-auth-tab="login"
+          type="button"
+        >
+          Sign in
+        </button>
+
+        <button
+          data-auth-tab="signup"
+          type="button"
+        >
+          Create account
+        </button>
+
+      </div>
+
+
+      <!-- ================= LOGIN ================= -->
+
+      <form
+        id="loginForm"
+        class="auth-form"
+      >
+
+        <label>
+          Username
+
+          <input
+            id="loginUsername"
+            required
+            autocomplete="username"
+          >
+
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            id="loginPassword"
+            type="password"
+            required
+            autocomplete="current-password"
+          >
+
+        </label>
+
+
+        <button
+          class="primary-btn full"
+          type="submit"
+        >
+          Sign in
+        </button>
+
+        <button id="forgotPasswordBtn" class="text-btn" type="button">Forgot your password?</button>
+
+      </form>
+
+      <form id="forgotForm" class="auth-form hidden">
+        <label>Email
+          <input id="forgotEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <button class="primary-btn full" type="submit">Send reset link</button>
+        <button id="backToLoginBtn" class="text-btn" type="button">← Back to sign in</button>
+      </form>
+
+      <form id="resetForm" class="auth-form hidden">
+        <label>New password
+          <input id="resetPassword" type="password" minlength="6" required autocomplete="new-password">
+        </label>
+        <label>Confirm password
+          <input id="resetPasswordConfirm" type="password" minlength="6" required autocomplete="new-password">
+        </label>
+        <button class="primary-btn full" type="submit">Reset password</button>
+      </form>
+
+
+      <!-- ================= SIGNUP ================= -->
+
+      <form
+        id="signupForm"
+        class="auth-form hidden"
+      >
+
+        <label>
+          Full name
+
+          <input
+            id="signupName"
+            required
+            autocomplete="name"
+          >
+
+        </label>
+
+
+        <label>
+          Username
+
+          <input
+            id="signupUsername"
+            required
+            autocomplete="username"
+          >
+
+        </label>
+
+
+        <label>
+          Email
+
+          <input
+            id="signupEmail"
+            type="email"
+            required
+            autocomplete="email"
+          >
+
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            id="signupPassword"
+            type="password"
+            minlength="6"
+            required
+            autocomplete="new-password"
+          >
+
+        </label>
+
+
+        <!-- ONLY BUYER + SELLER -->
+
+        <div class="role-picker">
+
+          <span>
+            Choose your account type
+          </span>
+
+
+          <div class="role-options">
+
+            <label class="role-option selected">
+
+              <input
+                type="radio"
+                name="signupRole"
+                value="buyer"
+                checked
+                required
+              >
+
+              <span>
+                🛍️
+
+                <strong>
+                  Buyer
+                </strong>
+
+                <small>
+                  Shop, save carts & place orders
+                </small>
+
+              </span>
+
+            </label>
+
+
+            <label class="role-option">
+
+              <input
+                type="radio"
+                name="signupRole"
+                value="seller"
+              >
+
+              <span>
+                🏪
+
+                <strong>
+                  Seller
+                </strong>
+
+                <small>
+                  List products & manage your orders
+                </small>
+
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <button
+          class="primary-btn full"
+          type="submit"
+        >
+          Create account
+        </button>
+
+      </form>
+
+
+      <p
+        id="authMessage"
+        class="form-message"
+        aria-live="polite"
+      ></p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SELLER CENTER
+  ====================================================== -->
+
+  <div
+    id="sellerModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sellerTitle"
+  >
+
+    <div class="modal-card seller-modal">
+
+      <button
+        class="close-btn modal-close"
+        data-close="sellerModal"
+        type="button"
+        aria-label="Close Seller Center"
+      >
+        ×
+      </button>
+
+
+      <span class="eyebrow">
+        SELLER CENTER
+      </span>
+
+
+      <h2 id="sellerTitle">
+        Build your store
+      </h2>
+
+
+      <p class="muted">
+        Add products, manage your listings and respond to customer orders.
+      </p>
+
+
+      <div id="sellerStats" class="seller-stats">
+        <div class="stat-card"><span>Products</span><strong id="statProducts">—</strong><small id="statActiveProducts">— active</small></div>
+        <div class="stat-card"><span>Orders</span><strong id="statOrders">—</strong><small id="statPendingOrders">— pending</small></div>
+        <div class="stat-card"><span>Revenue</span><strong id="statRevenue">—</strong><small>All order items</small></div>
+        <div class="stat-card"><span>Rating</span><strong id="statRating">—</strong><small>Customer reviews</small></div>
+      </div>
+
+      <div class="seller-tabs">
+
+        <button
+          class="active"
+          data-seller-tab="products"
+          type="button"
+        >
+          My products
+        </button>
+
+        <button
+          data-seller-tab="orders"
+          type="button"
+        >
+          Orders
+        </button>
+
+      </div>
+
+
+      <!-- ================= PRODUCTS ================= -->
+
+      <section
+        id="sellerProducts"
+        class="seller-pane"
+      >
+
+        <div class="dashboard-toolbar">
+
+          <div>
+
+            <strong>
+              My products
+            </strong>
+
+            <span class="muted">
+              Only you can manage your listings.
+            </span>
+
+          </div>
+
+
+          <button
+            id="newProductBtn"
+            class="primary-btn"
+            type="button"
+          >
+            + Add product
+          </button>
+
+        </div>
+
+
+        <div
+          id="sellerProductList"
+          class="dashboard-list"
+        ></div>
+
+
+        <!-- Product form -->
+
+        <form
+          id="productForm"
+          class="dashboard-form hidden"
+        >
+
+          <input
+            id="productId"
+            type="hidden"
+          >
+
+
+          <div class="form-grid">
+
+            <label>
+              Title
+
+              <input
+                id="pTitle"
+                required
+              >
+
+            </label>
+
+
+            <label>
+              Brand
+
+              <input
+                id="pBrand"
+                required
+              >
+
+            </label>
+
+
+            <label>
+              Price
+
+              <input
+                id="pPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              >
+
+            </label>
+
+
+            <label>
+              Discount %
+
+              <input
+                id="pDiscount"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+              >
+
+            </label>
+
+
+            <label>
+              Rating
+
+              <input
+                id="pRating"
+                type="number"
+                min="0"
+                max="5"
+                step="0.1"
+                value="4.5"
+              >
+
+            </label>
+
+
+            <label>
+              Stock
+
+              <input
+                id="pStock"
+                type="number"
+                min="0"
+                value="10"
+                required
+              >
+
+            </label>
+
+
+            <label>
+              Category
+
+              <select
+                id="pCategory"
+                required
+              >
+                <option value="">
+                  Select category
+                </option>
+              </select>
+
+            </label>
+
+
+            <div class="image-upload-field">
+              <label for="pImageFile">Product image</label>
+
+              <input
+                id="pImageFile"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+              >
+
+              <small class="muted">
+                Choose one image. NovaCart will use it as both the product image
+                and thumbnail automatically.
+              </small>
+
+              <div id="imageUploadStatus" class="muted"></div>
+
+              <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+                <img id="imagePreview" alt="Product image preview">
+                <button
+                  id="removeImageBtn"
+                  class="tiny-btn danger-btn"
+                  type="button"
+                >
+                  Remove image
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+
+          <label>
+            Description
+
+            <textarea
+              id="pDescription"
+              rows="3"
+              required
+            ></textarea>
+
+          </label>
+
+
+
+
+
+          <div class="form-actions">
+
+            <button
+              id="cancelProductBtn"
+              class="secondary-btn"
+              type="button"
+            >
+              Cancel
+            </button>
+
+
+            <button
+              class="primary-btn"
+              type="submit"
+            >
+              Save product
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- ================= SELLER ORDERS ================= -->
+
+      <section
+        id="sellerOrders"
+        class="seller-pane hidden"
+      >
+
+        <div class="dashboard-toolbar">
+
+          <div>
+
+            <strong>
+              Customer orders
+            </strong>
+
+            <span class="muted">
+              Orders containing your products.
+            </span>
+
+          </div>
+
+
+          <button
+            id="refreshSellerOrders"
+            class="secondary-btn"
+            type="button"
+          >
+            Refresh
+          </button>
+
+        </div>
+
+
+        <div
+          id="sellerOrderList"
+          class="dashboard-list"
+        ></div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       BUYER ORDERS
+  ====================================================== -->
+
+  <div
+    id="ordersModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ordersTitle"
+  >
+
+    <div class="modal-card seller-modal">
+
+      <button
+        class="close-btn modal-close"
+        data-close="ordersModal"
+        type="button"
+        aria-label="Close orders"
+      >
+        ×
+      </button>
+
+
+      <span class="eyebrow">
+        YOUR ACTIVITY
+      </span>
+
+
+      <h2 id="ordersTitle">
+        My orders
+      </h2>
+
+
+      <p class="muted">
+        Track the orders you have placed with NovaCart sellers.
+      </p>
+
+
+      <div
+        id="buyerOrderList"
+        class="dashboard-list"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       PRODUCT REVIEWS
+  ====================================================== -->
+
+  <div id="reviewModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card review-modal">
+      <button class="close-btn modal-close" data-close="reviewModal" type="button">×</button>
+      <span class="eyebrow">CUSTOMER VOICE</span>
+      <h2 id="reviewProductTitle">Product reviews</h2>
+      <div class="review-summary"><div class="review-score" id="reviewAverage">0.0</div><div><div id="reviewStars">☆☆☆☆☆</div><span id="reviewCount" class="muted">No reviews yet</span></div></div>
+      <div id="reviewList" class="review-list"></div>
+      <form id="reviewForm" class="review-form hidden">
+        <div class="star-picker" id="starPicker">
+          <button type="button" data-rating="1">★</button><button type="button" data-rating="2">★</button><button type="button" data-rating="3">★</button><button type="button" data-rating="4">★</button><button type="button" data-rating="5">★</button>
+        </div>
+        <textarea id="reviewComment" rows="4" maxlength="1000" placeholder="Tell other buyers what you think..." required></textarea>
+        <button class="primary-btn full" type="submit">Publish review</button>
+      </form>
+      <p id="reviewHint" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       ACCOUNT
+  ====================================================== -->
+
+  <div
+    id="accountModal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="accountTitle"
+  >
+
+    <div class="modal-card account-card">
+
+      <button
+        class="close-btn modal-close"
+        data-close="accountModal"
+        type="button"
+        aria-label="Close account"
+      >
+        ×
+      </button>
+
+
+      <span class="eyebrow">
+        ACCOUNT
+      </span>
+
+
+      <h2 id="accountTitle">
+        Your account
+      </h2>
+
+
+      <div id="accountBody"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script
+    src="/static/app.js?v=30"
+    defer
+  ></script>
+
+</body>
+</html>
